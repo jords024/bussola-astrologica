@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astrowake · Hackeando a Realidade</title>
-<meta name="description" content="Encontro ao vivo no dia 15, às 18h. Astrologia aplicada a carreira, dinheiro e relacionamentos.">
+<title>O Caos que Precede a Ordem · Astrowake</title>
+<meta name="description" content="Transmissao ao vivo e gratuita no domingo, 22 de novembro, as 20h. Urano em Gemeos e Plutao em Aquario: o que o ceu ja escreveu para o fim deste ano e a virada ate 2029.">
 <!-- Pixel da Meta. Antes das fontes de proposito: o PageView precisa
      sair mesmo de quem desiste no primeiro segundo. O numero do pixel
      fica em config.js, por isso ele carrega primeiro. -->
@@ -17,7 +17,7 @@
 
 <style>
 /* ============================================================
-   ASTROWAKE · HACKEANDO A REALIDADE
+   ASTROWAKE · O CAOS QUE PRECEDE A ORDEM
    Vidro + futurismo sobre base escura quente.
 
    Decisoes que sustentam a sensacao "premium":
@@ -509,6 +509,34 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
 .modal[data-enviando="1"] .btn-girando{display:block}
 .modal[data-enviando="1"] .cta-bloco svg{display:none}
 @keyframes girando{to{transform:rotate(360deg)}}
+/* ---------- o passe: caixa de destaque dentro do fluxo ----------
+   Nao e mais um cartao. Os cartoes de .tres ja carregam borda, raio e
+   sombra; repetir isso aqui achataria a hierarquia. O que o passe tem de
+   proprio e um filete de ouro na esquerda, que e o que diz "leia isto
+   antes do botao". */
+.passe{max-width:var(--measure);margin:26px 0 0;padding:20px 24px;border-radius:14px;
+  border-left:2px solid var(--gold)}
+.passe-rotulo{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 10px;max-width:none}
+.passe-texto{margin:0;font-size:15.5px;line-height:1.6;color:var(--paper-2);max-width:none}
+
+/* ---------- o pacote: lista do que entra, SEM numero ----------
+   O roteiro da aula e numerado porque e sequencia: 01 vem antes de 02.
+   O que entra na condicao nao tem ordem, entao numerar ali seria inventar
+   uma informacao que nao existe. O marcador e um losango, nao um indice. */
+.pacote{display:grid;gap:4px}
+.pacote-item{padding:20px 0 20px 26px;position:relative;
+  border-bottom:1px solid rgba(239,234,226,.07)}
+.pacote-item:last-child{border-bottom:0;padding-bottom:6px}
+.pacote-item::before{content:'';position:absolute;left:2px;top:27px;
+  width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.9}
+.pacote-item h4{margin:0 0 7px;font-family:'Archivo',sans-serif;font-weight:600;
+  font-size:17px;letter-spacing:-.005em;color:var(--paper)}
+.pacote-item p{margin:0;font-size:15px;color:var(--paper-2);max-width:62ch}
+
+@media (max-width:760px){
+  .passe{padding:18px 20px}
+}
 </style>
 </head>
 <body>
@@ -537,161 +565,192 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
     </div>
 
     <div class="hero-col">
-      <p class="eyebrow hero-fade" style="margin-bottom:22px">Dia 15 &nbsp;·&nbsp; Ao vivo às 18h &nbsp;·&nbsp; Gratuito</p>
+      <p class="eyebrow hero-fade" style="margin-bottom:22px">✦&nbsp; Transmissão ao vivo e sem censura &nbsp;·&nbsp; Domingo, 22 de novembro às 20h</p>
       <h1>
-          <span class="linha"><span class="linha-i">Astrowake:</span></span>
+          <span class="linha"><span class="linha-i">O Caos que</span></span>
           <em>
-            <span class="linha"><span class="linha-i">Hackeando</span></span>
-            <span class="linha"><span class="linha-i">a Realidade</span></span>
+            <span class="linha"><span class="linha-i">Precede</span></span>
+            <span class="linha"><span class="linha-i">a Ordem</span></span>
           </em>
         </h1>
-      <p class="hero-sub hero-fade">Um encontro ao vivo para quem quer assumir o comando das próprias decisões na carreira, no dinheiro e nos relacionamentos, através da Astrologia aplicada à vida real.</p>
-      <p class="hero-corpo hero-fade">No dia 15 você vai descobrir como ler os seus próprios ciclos e usar isso na rotina, para saber onde colocar energia, quando agir e como crescer ao lado de gente que caminha na mesma direção.</p>
+      <p class="hero-sub hero-fade">O que o céu já escreveu para o fim deste ano, e a grande virada até 2029.</p>
+      <p class="hero-corpo hero-fade">Virar o ano e pular sete ondinhas não vai fazer o mundo voltar ao normal. Entenda a convergência rara entre Urano e Plutão, veja as previsões globais que não podem ser ditas abertamente no Instagram e descubra como blindar suas decisões pessoais, profissionais e financeiras no novo ciclo.</p>
+
       <div class="hero-acoes hero-fade">
           <a class="cta" href="#modal-inscricao">
-          Quero garantir minha vaga
+          Quero participar
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <span class="hero-nota" style="display:block;margin-top:16px">100% gratuito &nbsp;·&nbsp; Ao vivo neste domingo às 20h &nbsp;·&nbsp; Não ficará salvo no Instagram</span>
       </div>
 
       <dl class="ficha glass hero-fade">
-        <div><dt>Data</dt><dd>Dia 15</dd></div>
-        <div><dt>Horário</dt><dd>18h</dd></div>
+        <div><dt>Data</dt><dd>Dom, 22/11</dd></div>
+        <div><dt>Horário</dt><dd>20h</dd></div>
         <div><dt>Ingresso</dt><dd class="livre">Gratuito</dd></div>
       </dl>
     </div>
   </div>
 </header>
 
-<!-- ============================ MANIFESTO ============================ -->
+<!-- ============================ A CONVERGÊNCIA ============================ -->
 <section>
   <div class="wrap">
     <div class="manifesto sobe">
       <div class="manifesto-titulo">
-        <div class="sec-rotulo"><span class="eyebrow">O chamado</span></div>
-        <h2>Chegou a hora de desligar o piloto automático</h2>
+        <div class="sec-rotulo"><span class="eyebrow">Desculpe o transtorno, o mundo está em obras</span></div>
+        <h2>Você também sente que o tempo está passando rápido demais?</h2>
       </div>
 
       <div class="manifesto-corpo">
-      <p class="lede">Se você olhar ao redor, vai perceber que muita gente inteligente, capaz e trabalhadora está vivendo no limite do cansaço.</p>
+      <p class="lede">Uma onda densa pairando no ar, e a sensação de que uma vivência de um ano atrás hoje parece ter acontecido há uma década.</p>
 
-      <p>Passamos anos cumprindo uma cartilha social. Vestindo uma armadura para agradar todo mundo, dizendo sim quando queríamos dizer não, insistindo em trabalhos que drenam a saúde e tentando consertar relações que só trazem desgaste.</p>
+      <p>Não é impressão sua. As notícias atropelam umas às outras, profissões inteiras estão sendo engolidas em meses e a sensação coletiva é de ansiedade, cansaço e incerteza.</p>
 
-      <figure class="confissao">
-        <figcaption>Crassus Gobbi</figcaption>
-        <blockquote><p>Eu mesmo vivi isso, até o dia em que me olhei no espelho e percebi que estava morrendo por dentro tentando sustentar uma vida que não tinha nada a ver comigo.</p></blockquote>
-      </figure>
+      <p class="destaque">Mas nada do que estamos vivendo agora é <em>aleatório</em>.</p>
 
-      <p class="destaque">Quando você pilota a vida no escuro, na tentativa e erro, está jogando no <em>Modo Difícil</em>.</p>
+      <p>O mundo está atravessando um alinhamento que nenhum ser humano vivo jamais presenciou: Urano, num ciclo de 84 anos, entrou em Gêmeos fazendo um trígono exato com Plutão em Aquário, num ciclo de 240 anos.</p>
 
-      <p>Anda com o freio de mão puxado o tempo inteiro, e mesmo com toda a vontade continua travada.</p>
+      <p>Plutão saiu de Capricórnio, onde sustentava as velhas instituições, os governos tradicionais e os antigos modelos de carreira e dinheiro. Agora, em Aquário, somado à velocidade quântica de Urano, <strong>o poder está sendo forçado a mudar de mãos</strong>.</p>
 
-      <p>Durante décadas reduziram a Astrologia a <s>horóscopo de revista e meme de internet</s>, e esconderam das pessoas o que ela realmente é: a ferramenta mais precisa que existe para enxergar a sua natureza, entender quem está ao seu redor e acertar o tempo das suas decisões.</p>
-
-      <p class="virada">No dia 15 nós vamos nos reunir ao vivo para abrir esse conhecimento de forma prática. Sem misticismo raso e sem decoreba teórica. Um encontro para aplicar a astrologia de verdade na sua vida, de um jeito que nunca foi feito antes.</p>
+      <p class="virada">O único antídoto contra o caos é a consciência. Enquanto a manada corre em círculos no escuro, quem sabe ler o relógio do céu sabe exatamente que horas são e onde pisar.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ============================ OS TRÊS ============================ -->
-<section>
-  <div class="wrap">
-    <div class="sobe">
-      <div class="sec-rotulo"><span class="eyebrow">No dia 15</span></div>
-      <h2>O que você vai<br>destravar</h2>
+    <div class="sobe" style="margin-top:clamp(48px,6vw,76px)">
+      <div class="sec-rotulo"><span class="eyebrow">O que os próximos anos trazem, até 2029</span></div>
     </div>
 
     <div class="tres">
       <article class="card glass sobe">
         <span class="num">01</span>
-        <h3>Carreira, dinheiro<br>e decisões</h3>
-        <p>Como identificar onde está a sua verdadeira força de realização e de prosperidade, e parar de gastar anos e saúde insistindo em caminhos que não foram feitos para você.</p>
+        <h3>Um salto tecnológico<br>sem precedentes</h3>
+        <p>A Inteligência Artificial vai redefinir quem tem valor no mercado e quem ficará obsoleto. Essa régua está sendo reescrita agora, não daqui a dez anos.</p>
       </article>
 
       <article class="card glass sobe">
         <span class="num">02</span>
-        <h3>Relacionamentos<br>e padrões afetivos</h3>
-        <p>Como entender a raiz das suas necessidades emocionais e do seu jeito de amar, quebrando o ciclo de atrair pessoas indisponíveis e relações mornas para viver parcerias maduras e leves.</p>
+        <h3>Uma nova guerra<br>digital e de dados</h3>
+        <p>Disputa por energia e informação, perda de privacidade e revelações políticas que não poderão mais ser escondidas.</p>
       </article>
 
       <article class="card glass sobe">
         <span class="num">03</span>
-        <h3>A leitura da vida real,<br>sem decoreba</h3>
-        <p>Como enxergar a astrologia acontecendo ao vivo nas conversas, nos negócios e nos ciclos do seu ano. Sabendo quando pisar no acelerador e quando ter cautela antes do próximo passo.</p>
+        <h3>Rupturas bruscas<br>na economia</h3>
+        <p>Mudança na forma de trabalhar e de ganhar dinheiro, onde esperar "as coisas acalmarem" será o erro mais caro que você pode cometer.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============================ A COMUNIDADE ============================ -->
+<!-- ============================ O QUE VOCÊ VAI VER ============================ -->
 <section>
   <div class="wrap">
     <div class="manifesto sobe">
       <div class="manifesto-titulo">
-        <div class="sec-rotulo"><span class="eyebrow">Mais do que um encontro</span></div>
-        <h2>O ponto de partida da nossa comunidade</h2>
+        <div class="sec-rotulo"><span class="eyebrow">Conteúdo exclusivo fora do algoritmo</span></div>
+        <h2>Por que essa transmissão não será aberta no Instagram?</h2>
       </div>
 
       <div class="manifesto-corpo">
-        <p class="lede">Ter clareza muda tudo. Mas sustentar essa evolução sozinha, cercada de gente que continua no piloto automático, é o que faz muita gente travar no meio do caminho.</p>
-        <p>Por isso, ao final do encontro do dia 15, eu vou abrir oficialmente as inscrições para a <strong>Comunidade Astrowake</strong>: a nossa base viva de desenvolvimento, estudo prático e apoio mútuo pelos próximos 12 meses.</p>
+        <p class="lede">Nas redes sociais tradicionais existem filtros, algoritmos e limites do que pode ser analisado sem bloqueios.</p>
+        <p>Neste domingo, dentro do ambiente fechado da nossa comunidade, <strong>Crassus Gobbi</strong> vai abrir a leitura técnica e sem rodeios.</p>
       </div>
     </div>
 
     <div class="console glass sobe">
       <div class="console-topo">
-        <h3>A estrutura completa</h3>
-        <span class="eyebrow">Acesso por 12 meses</span>
+        <h3>O roteiro da transmissão</h3>
+        <span class="eyebrow">1h30 ao vivo</span>
       </div>
 
       <div class="item">
         <span class="ix">01</span>
         <div>
-          <h4>Formação Completa Astrowake</h4>
-          <p>Do zero à interpretação prática. O método completo para aprender astrologia e entender mapas.</p>
+          <h4>A anatomia da nova era</h4>
+          <p>Urano em Gêmeos somado a Plutão em Aquário: como funciona a aceleração quântica do tempo que estamos vivendo agora, e o que os dois planetas mais disruptivos do sistema solar estão preparando para o período de 2026 a 2029.</p>
         </div>
       </div>
 
       <div class="item">
         <span class="ix">02</span>
         <div>
-          <h4>Comunidade viva e dois encontros ao vivo por mês</h4>
-          <p>Análises de casos reais de membros, ao vivo, comigo e com convidados. Mais o grupo fechado para conexão, apoio e networking.</p>
+          <h4>Bastidores da astrologia global</h4>
+          <p>Uma análise fria, técnica e imparcial dos mapas que estão movendo o tabuleiro do mundo: o mapa do Brasil, com o alerta real para a grande crise de 2028, além de Lula, Donald Trump e Elon Musk.</p>
         </div>
       </div>
 
       <div class="item">
         <span class="ix">03</span>
         <div>
-          <h4>App Bússola Astrológica</h4>
-          <p>Um especialista em trânsitos na palma da mão, cruzando o seu mapa com os movimentos do dia a dia para guiar as suas escolhas com precisão.</p>
+          <h4>A linguagem à prova de céticos, na sua vida</h4>
+          <p>Você não precisa "acreditar" em astrologia, assim como não precisa acreditar no idioma inglês para saber que ele existe. Você vai entender como localizar no seu próprio mapa onde essa tempestade coletiva vai cobrar mudança, e onde estão as suas vantagens injustas para prosperar.</p>
         </div>
       </div>
 
       <div class="item">
         <span class="ix">04</span>
         <div>
-          <h4>Curso Astrowake Trânsitos</h4>
-          <p>O domínio dos grandes ciclos, Saturno, Urano e Plutão, para você antecipar viradas de carreira e fases importantes da vida.</p>
+          <h4>O mapa de sobrevivência para os próximos 12 meses</h4>
+          <p>Como parar de passar trabalho à toa, sair da paralisia e tomar decisões certeiras de carreira, dinheiro e relacionamentos enquanto a maioria das pessoas está perdida.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="item">
-        <span class="ix">05</span>
-        <div>
-          <h4>Comunidade gamificada</h4>
-          <p>Quanto mais você interage, mais ganha. Dá para conquistar uma sessão comigo e outros prêmios contribuindo com as outras pessoas.</p>
+<!-- ============================ A NAVE-MÃE + BLACK FRIDAY ============================ -->
+<section>
+  <div class="wrap">
+    <div class="manifesto sobe">
+      <div class="manifesto-titulo">
+        <div class="sec-rotulo"><span class="eyebrow">A nossa rede independente</span></div>
+        <h2>Você assiste por dentro da nossa nave-mãe</h2>
+      </div>
+
+      <div class="manifesto-corpo">
+        <p class="lede">Quem se cadastrar nesta página recebe um link de convidado para assistir à transmissão de domingo dentro da plataforma oficial da Comunidade Astrowake.</p>
+        <p>Você vai conhecer por dentro a nossa própria rede social independente, onde centenas de pessoas lúcidas, entre terapeutas, empresários, advogados, profissionais liberais e buscadores, já estão conectadas.</p>
+      </div>
+    </div>
+
+    <div class="passe glass sobe" style="max-width:none;margin-top:clamp(40px,5vw,64px)">
+      <p class="passe-rotulo">Transparência total com você</p>
+      <p class="passe-texto">Ao final desta aula gratuita, para quem decidir que não quer atravessar os próximos 12 meses sozinho, nós vamos liberar as últimas vagas da Comunidade Astrowake com a <strong>Condição Especial de Black Friday</strong>.</p>
+    </div>
+
+    <div class="console glass sobe" style="margin-top:22px">
+      <div class="console-topo">
+        <h3>O que entra na condição</h3>
+        <span class="eyebrow">Acesso por 12 meses</span>
+      </div>
+
+      <div class="pacote">
+        <div class="pacote-item">
+          <h4>Mais de 150 aulas e 50 horas de conteúdo</h4>
+          <p>Formação completa do zero ao mapa natal, mais a Formação em Trânsitos.</p>
+        </div>
+
+        <div class="pacote-item">
+          <h4>Aplicativo da Bússola no seu celular</h4>
+          <p>Mostrando todos os dias, em 30 segundos, o que o céu está ativando no seu mapa.</p>
+        </div>
+
+        <div class="pacote-item">
+          <h4>24 encontros ao vivo no ano com Crassus Gobbi</h4>
+          <p>Um a cada 15 dias, para tirar dúvidas e analisar mapas reais.</p>
+        </div>
+
+        <div class="pacote-item">
+          <h4>Tutor de Inteligência Artificial 24h</h4>
+          <p>Mais mapas mentais, feed próprio da comunidade e sistema de gamificação com níveis e recompensas reais.</p>
         </div>
       </div>
     </div>
 
-    <p class="sobe" style="margin:30px auto 0;text-align:center;max-width:52ch;color:var(--paper-2)">
-      A sua participação no encontro do dia 15 é <strong>100% gratuita</strong>, e quem estiver no grupo oficial terá acesso prioritário à condição especial de entrada.
-    </p>
-    <div class="sobe" style="text-align:center;margin-top:28px">
+    <div class="sobe" style="text-align:center;margin-top:34px">
       <a class="cta" href="#modal-inscricao">
-        Quero garantir minha vaga no evento
+        Quero participar
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -702,7 +761,7 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
 <section>
   <div class="wrap">
     <div class="sobe">
-      <div class="sec-rotulo"><span class="eyebrow">Quem vai te guiar</span></div>
+      <div class="sec-rotulo"><span class="eyebrow">Quem vai guiar você</span></div>
     </div>
     <div class="autor-grid sobe">
       <div class="autor-foto">
@@ -711,12 +770,12 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
       <div>
         <h3 class="autor-nome">Crassus Gobbi</h3>
         <p class="autor-arroba">@crassusastrologo</p>
-        <p>Mais de 5.000 mapas analisados na prática. Criei o Astrowake depois de abandonar a armadura corporativa para viver alinhado à própria essência.</p>
-        <p>Dedico minha vida a traduzir a profundidade da Astrologia para a língua da vida real, ajudando milhares de homens e mulheres a saírem da tentativa e erro para viverem com clareza, coragem e direção.</p>
+        <p>Astrólogo há mais de 10 anos, com mais de 5.000 mapas atendidos individualmente e centenas de alunos formados. Conhecido pela leitura cirúrgica, ácida e 100% prática: sem misticismo vazio, sem positividade tóxica e sem enrolação.</p>
+        <p>Depois de cravar nos últimos meses previsões políticas e movimentos coletivos usando puramente a leitura técnica de trânsitos, ele reuniu neste encontro especial de domingo a visão mais profunda sobre o que espera por nós na virada deste ciclo.</p>
         <div class="marcas">
-          <span>+5.000 mapas lidos</span>
           <span>+10 anos de profissão</span>
-          <span>50 anos de tradição em casa</span>
+          <span>+5.000 mapas atendidos</span>
+          <span>centenas de alunos formados</span>
         </div>
       </div>
     </div>
@@ -727,14 +786,14 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
 <section class="fecho" id="inscricao">
   <div class="wrap">
     <div class="glass sobe">
-      <p class="eyebrow" style="margin-bottom:20px">Dia 15 &nbsp;·&nbsp; 18h &nbsp;·&nbsp; Ao vivo</p>
-      <h2>Pare de jogar<br>no Modo Difícil</h2>
-      <p>Duas horas ao vivo para você sair com clareza sobre onde colocar a sua energia nos próximos meses. Sem custo, com vagas limitadas.</p>
+      <p class="eyebrow" style="margin-bottom:20px">Domingo, 22/11 &nbsp;·&nbsp; 20h &nbsp;·&nbsp; Ao vivo</p>
+      <h2>Você tem duas<br>escolhas para domingo</h2>
+      <p>Continuar no escuro achando que o próximo ano será igual aos outros, ou sentar na nossa mesa por uma hora e meia e enxergar o tabuleiro inteiro antes da maioria.</p>
       <a class="cta" href="#modal-inscricao">
-        Participar gratuitamente no dia 15
+        Quero participar
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <span class="hero-nota">Seus dados estão seguros</span>
+      <span class="hero-nota">Depois de se inscrever, você entra no nosso grupo oficial de avisos no WhatsApp, onde o link de acesso à plataforma será liberado</span>
     </div>
   </div>
 </section>
@@ -753,9 +812,9 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
 
-    <p class="eyebrow">Dia 15 &nbsp;·&nbsp; 18h &nbsp;·&nbsp; Ao vivo</p>
-    <h2 class="modal-titulo" id="modal-titulo">Garanta a sua vaga</h2>
-    <p class="modal-texto">Dois campos e pronto. O acesso vai pro seu WhatsApp.</p>
+    <p class="eyebrow">Domingo, 22/11 &nbsp;·&nbsp; 20h &nbsp;·&nbsp; Ao vivo</p>
+    <h2 class="modal-titulo" id="modal-titulo">Seu passe de visitante</h2>
+    <p class="modal-texto">Dois campos e pronto. O link da transmissão vai pro seu WhatsApp.</p>
 
     <form id="form-inscricao" novalidate>
       <label class="campo" data-campo="nome">
@@ -814,7 +873,7 @@ footer{position:relative;z-index:2;padding:34px 0 46px;border-top:1px solid var(
       <p class="form-aviso" id="form-aviso" role="alert" hidden></p>
 
       <button type="submit" class="cta cta-bloco" id="btn-enviar">
-        <span class="btn-texto">Quero garantir minha vaga</span>
+        <span class="btn-texto">Confirmar inscrição</span>
         <span class="btn-girando" aria-hidden="true"></span>
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
