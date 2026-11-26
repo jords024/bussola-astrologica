@@ -19,12 +19,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     pergunta: "Por quanto tempo terei acesso?",
-    resposta: "O acesso é vitalício. Você poderá acessar o conteúdo e os bônus quando quiser.",
+    resposta: "O acesso é vitalício. Você poderá abrir o aplicativo quando quiser, todos os dias.",
   },
   {
     pergunta: "Isso funciona mesmo para quem nunca conseguiu entender astrologia?",
     resposta:
-      "Sim. O método foi criado para pessoas que querem aprender previsões astrológicas de forma simples, sem decoreba e sem linguagem complicada.",
+      "Sim. Você não precisa estudar nem interpretar gráficos: o aplicativo faz todo o cruzamento do céu com o seu mapa natal automaticamente e já entrega a resposta traduzida, com data de início e fim, pronta para você decidir o seu dia.",
   },
   {
     pergunta: "Posso pagar por PIX ou boleto?",

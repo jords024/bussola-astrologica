@@ -1,5 +1,12 @@
 import { motion } from "framer-motion";
-import { BookOpen, Sparkles, Gift, MonitorPlay, Clock, DoorOpen } from "lucide-react";
+import {
+  Clock,
+  DoorOpen,
+  Compass,
+  CalendarDays,
+  NotebookPen,
+  History,
+} from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -19,16 +26,42 @@ const MOMENTOS = [
   "se recolher sem se sentir culpada por isso",
 ];
 
-const BONUS = [
+/**
+ * As telas do aplicativo.
+ *
+ * Não inventei nenhuma: são as do design system do app
+ * (bussola-design-system/project/components) — Cover, BigThree,
+ * TransitCard, DayScrubber, Diário e Histórico.
+ *
+ * A ordem é a da pergunta que a pessoa faz, não a do menu: primeiro
+ * "o que está acontecendo comigo HOJE", depois o mapa, depois as
+ * outras datas, e só então o que ela registra.
+ */
+const TELAS = [
   {
-    icon: DoorOpen,
-    title: "Super Guia das Casas Astrológicas",
-    body: "O que é cada uma das 12 portas da sua vida, de verdade. Porque a porta do dinheiro não é só salário, a do amor não é só namoro e a da casa não é só o imóvel onde você mora.",
+    icon: Compass,
+    title: "A leitura de hoje",
+    body: "Você abre e já está lá: o que o céu está fazendo com você agora, e até quando. Cada trânsito vem com a duração e com o nome do que é — porta aberta ou atrito —, não com “energias intensas se aproximam”.",
   },
   {
-    icon: BookOpen,
-    title: "E-book: A Linguagem Astrológica",
-    body: "A lógica por trás de tudo isso, sem misticismo e sem decoreba. É o material que te dá argumento pra explicar o que você tá fazendo, pra amiga, pro marido, pro cético que sempre aparece.",
+    icon: DoorOpen,
+    title: "Minha Bússola",
+    body: "O seu mapa de nascimento montado uma vez e pronto para sempre: o anel do seu céu, o seu Sol, a sua Lua e o seu Ascendente, cada um com a frase que resume o que ele faz em você.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Qualquer data, antes de decidir",
+    body: "Arraste até o dia da reunião, da viagem, da conversa. O app lê aquele dia contra o seu mapa antes de você marcar, em vez de explicar depois por que não deu certo.",
+  },
+  {
+    icon: NotebookPen,
+    title: "Diário",
+    body: "Você anota o que aconteceu e o app guarda ao lado do céu daquele dia. Em poucas semanas você para de acreditar e começa a reconhecer: o seu padrão, escrito por você.",
+  },
+  {
+    icon: History,
+    title: "Histórico",
+    body: "Toda leitura que você já abriu continua lá, para você voltar e comparar um ciclo com o outro.",
   },
 ];
 
@@ -39,11 +72,9 @@ export default function BlocoOfertaConteudo() {
       className="relative isolate w-full overflow-hidden bg-background pb-20 md:pb-28"
     >
       <div className="relative mx-auto max-w-3xl px-6">
-        {/* Card principal */}
-        <motion.div
-          {...fadeUp}
-          className="relative overflow-hidden rounded-[28px] border border-gold/25 bg-card/70 p-7 shadow-[0_30px_90px_-50px_color-mix(in_oklab,var(--gold)_55%,transparent)] backdrop-blur-sm sm:p-10"
-        >
+        {/* Um cartão só, porque o produto é um só: o aplicativo.
+            Não há bônus, apostila nem aula — se houvesse, estariam aqui. */}
+        <motion.div {...fadeUp} className="ds-vidro relative overflow-hidden p-7 sm:p-10">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full"
@@ -54,12 +85,12 @@ export default function BlocoOfertaConteudo() {
           />
 
           <div className="relative flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/30 bg-gold/10 text-2xl">
-              📕
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/30 bg-gold/10">
+              <Compass className="h-7 w-7 text-gold" />
             </span>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-soft/80">
-                O guia principal
+                O aplicativo
               </p>
               <h3 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
                 Bússola Astrológica
@@ -68,35 +99,39 @@ export default function BlocoOfertaConteudo() {
           </div>
 
           <p className="relative mt-6 text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
-            O guia que te ensina a abrir o seu mapa e enxergar, com os seus próprios olhos, quais
-            portas da sua vida estão abertas neste momento, e quais não vão abrir por mais que você
-            empurre.
+            Não é curso, não é apostila e não tem aula para assistir. É um aplicativo que abre no
+            seu celular e responde uma pergunta só:{" "}
+            <span className="font-semibold text-foreground">
+              o que o céu está fazendo comigo agora, e até quando?
+            </span>
           </p>
 
-          {/* 60 interpretações */}
-          <div className="relative mt-8 rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <Sparkles className="h-5 w-5 shrink-0 text-gold" />
-                <h4 className="font-display text-lg font-semibold text-foreground sm:text-xl">
-                  60 interpretações práticas de trânsitos
-                </h4>
-              </div>
-              <span className="whitespace-nowrap rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-[11px] font-semibold text-gold-soft">
-                5 planetas × 12 casas
-              </span>
-            </div>
-            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-              São as 60 leituras das suas 12 portas: cada planeta em cada área da sua vida, com o
-              que abre, o que trava, onde vale a pena colocar força e onde é melhor você guardar a
-              sua.{" "}
-              <span className="font-semibold text-foreground">
-                Você não lê isso de capa a capa.
-              </span>{" "}
-              Você acha a sua porta, lê três linhas e fecha.
-            </p>
+          {/* As telas */}
+          <div className="relative mt-8 grid gap-3">
+            {TELAS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <div
+                  key={t.title}
+                  className="flex items-start gap-4 rounded-2xl border border-border/60 bg-background/40 p-5"
+                >
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                  <div>
+                    <h4 className="font-display text-lg font-semibold text-foreground">
+                      {t.title}
+                    </h4>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
+                      {t.body}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
-            <p className="mt-5 text-sm font-semibold text-foreground">
+          {/* Para que serve, na prática */}
+          <div className="relative mt-6 rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-6">
+            <p className="text-[15px] font-semibold text-foreground">
               Você vai saber a hora certa de:
             </p>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -108,48 +143,7 @@ export default function BlocoOfertaConteudo() {
               ))}
             </ul>
           </div>
-
-          {/* Aulas práticas */}
-          <div className="relative mt-5 flex items-start gap-3.5 rounded-2xl border border-gold/15 bg-background/40 p-5 sm:p-6">
-            <MonitorPlay className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-            <div>
-              <h4 className="font-display text-lg font-semibold text-foreground">
-                Aulas práticas e objetivas
-              </h4>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
-                Eu te mostro na tela onde clicar, onde olhar e como ler. Passo a passo, do começo ao
-                fim, sem decorar nada.
-              </p>
-            </div>
-          </div>
         </motion.div>
-
-        {/* Bônus */}
-        <div className="relative mt-8 grid gap-5 sm:grid-cols-2">
-          {BONUS.map((b, i) => {
-            const Icon = b.icon;
-            return (
-              <motion.div
-                key={b.title}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: 0.1 + i * 0.08 }}
-                className="relative overflow-hidden rounded-3xl border border-gold/20 bg-card/50 p-6"
-              >
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-soft">
-                  <Gift className="h-3 w-3" />
-                  Bônus grátis
-                </span>
-                <div className="mt-4 flex items-center gap-3">
-                  <Icon className="h-5 w-5 shrink-0 text-gold" />
-                  <h4 className="font-display text-lg font-semibold leading-tight text-foreground">
-                    {b.title}
-                  </h4>
-                </div>
-                <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{b.body}</p>
-              </motion.div>
-            );
-          })}
-        </div>
 
         <motion.p
           {...fadeUp}

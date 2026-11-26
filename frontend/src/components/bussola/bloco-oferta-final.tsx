@@ -10,37 +10,26 @@ const fadeUp = {
   transition: { duration: 0.7, ease: EASE },
 };
 
-const ITENS = [
-  { nome: "Bússola Astrológica: Guia de Previsões Diárias", preco: "R$197" },
-  { nome: "Apostila com 60 Interpretações dos Trânsitos", preco: "R$67" },
-  { nome: "Checklist Prático de Previsões Astrológicas", preco: "R$47" },
-  { nome: "Super Guia das Casas Astrológicas", preco: "R$47" },
-  { nome: "E-book: A Linguagem Astrológica", preco: "R$47" },
-];
-
 import TimerOferta from "./timer-oferta";
 
 type Props = {
   onCheckout: () => void;
   precoAVista?: string;
   precoParcelado?: string;
-  valorTotalReal?: string;
-  itens?: { nome: string; preco: string }[];
   mostrarTimer?: boolean;
   textoTimer?: string;
 };
 
 export default function BlocoOfertaFinal({
   onCheckout,
-  precoAVista = "R$67",
-  precoParcelado = "12x de R$6,93",
-  valorTotalReal = "R$405,00",
-  itens = ITENS,
+  precoAVista = "R$47",
+  precoParcelado = "12x de R$4,70",
   mostrarTimer = false,
   textoTimer,
 }: Props) {
   return (
     <section
+      id="preco"
       aria-label="Oferta especial de inscrição"
       className="relative isolate w-full overflow-hidden bg-background py-6 md:py-10"
     >
@@ -54,51 +43,10 @@ export default function BlocoOfertaFinal({
       />
 
       <div className="relative mx-auto max-w-3xl px-6">
-        {/* Empilhado de valor */}
-        <motion.div {...fadeUp} className="text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold-soft/80">
-            Tudo que você vai receber adquirindo agora
-          </p>
-        </motion.div>
-
-        <motion.div
-          {...fadeUp}
-          className="mt-7 overflow-hidden rounded-3xl border border-gold/20 bg-card/50"
-        >
-          {itens.map((item, i) => (
-            <div
-              key={item.nome}
-              className={`flex items-center justify-between gap-4 px-5 py-4 sm:px-7 ${
-                i !== itens.length - 1 ? "border-b border-border/60" : ""
-              }`}
-            >
-              <span className="text-[14px] leading-snug text-foreground/90 sm:text-[15px]">
-                {item.nome}
-              </span>
-              <span className="shrink-0 whitespace-nowrap text-[14px] font-semibold text-muted-foreground sm:text-[15px]">
-                {item.preco}
-              </span>
-            </div>
-          ))}
-
-          <div className="flex items-center justify-between gap-4 border-t border-gold/25 bg-gold/[0.06] px-5 py-5 sm:px-7">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-foreground/90 sm:text-sm">
-              Valor total real
-            </span>
-            <span className="text-lg font-bold text-muted-foreground line-through decoration-2 sm:text-xl">
-              {valorTotalReal}
-            </span>
-          </div>
-        </motion.div>
-
-        <motion.p
-          {...fadeUp}
-          className="mx-auto mt-6 max-w-xl text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base"
-        >
-          Tudo isso somaria facilmente mais de R$405. Mas a ideia da Bússola Astrológica nunca foi
-          criar um curso caro ou complicado.
-        </motion.p>
-
+        {/* O empilhado de valor saiu junto com os bônus: sobrou um
+            produto só, e somar "valor percebido" de um item só seria
+            inventar número. A âncora que ficou é a única real — o preço
+            de uma consulta. */}
         <motion.div
           {...fadeUp}
           className="mx-auto mt-6 max-w-xl rounded-2xl border border-gold/15 bg-background/40 p-5 text-center sm:p-6"
@@ -144,7 +92,7 @@ export default function BlocoOfertaFinal({
               Bússola Astrológica
             </h3>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              Todo o conteúdo completo + todos os bônus por:
+              O aplicativo completo, acesso vitalício, por:
             </p>
 
             <div className="mt-6 flex flex-col items-center">

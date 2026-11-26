@@ -13,15 +13,23 @@ export default defineConfig({
   vite: {
     plugins: [],
     server: {
+      host: true,
       allowedHosts: true,
-      proxy: {
-        // Assets (/__l5e/...) só resolvem no storage gerenciado pela Lovable
-        // em produção. Localmente, proxy para o domínio publicado.
-        "/__l5e": {
-          target: "https://crassusastrologo.com.br",
-          changeOrigin: true,
-        },
-      },
+      // O proxy de /__l5e para https://crassusastrologo.com.br saiu daqui.
+      //
+      // Ele existia porque os assets da Lovable só resolviam no storage dela.
+      // Hoje nao e mais verdade em dois sentidos: os doze arquivos estao
+      // commitados em public/__l5e/assets-v1/<id>/, e aquele dominio passou a
+      // servir outra aplicacao, que responde {"detail":"Not Found"} em JSON.
+      // Com o proxy ligado, ele interceptava o caminho ANTES de o Vite olhar
+      // para public/ e toda imagem da pagina virava 404 silencioso: fundo
+      // preto, sem erro vermelho no console.
+      //
+      // Sem o proxy, o Vite serve direto de public/, que e onde os arquivos
+      // ja estao. Se um asset novo for adicionado pela Lovable e nao vier no
+      // commit, ele vai faltar aqui - baixar o arquivo para public/__l5e/ e o
+      // caminho certo, em vez de reapontar o proxy para um dominio que pode
+      // mudar de dono outra vez.
     },
     preview: {
       allowedHosts: true,

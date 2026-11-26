@@ -209,3 +209,176 @@ body {
   touch-action: pan-y;
   -webkit-text-size-adjust: 100%;
 }
+
+/* ============================================================
+   TEMA BÚSSOLA — o design system do app, trazido para a página
+   de vendas.  Fonte: bussola-design-system/project/README.md
+   e tokens.json (tema "Noite").
+
+   Fica escopado em [data-tema="bussola"] de propósito: as rotas
+   /vendas e /oferta-relampago dividem os mesmos componentes e
+   continuam no dourado antigo enquanto ninguém pedir o
+   contrário.  Redefinir --background aqui dentro basta porque as
+   utilidades do Tailwind leem --color-* , que apontam para estas
+   variáveis: a cascata faz o resto.
+   ============================================================ */
+
+[data-tema="bussola"] {
+  /* --- cor: céu, vidro, tinta (tema Noite) --- */
+  --ds-ground: #07060f;
+  --ds-surface-100: #100e1d;
+  --ds-surface-200: #1a1730;
+  --ds-glass: rgba(255, 255, 255, 0.055);
+  --ds-glass-strong: rgba(255, 255, 255, 0.1);
+  --ds-glass-border: rgba(255, 255, 255, 0.1);
+  --ds-glass-edge: rgba(255, 255, 255, 0.22);
+  --ds-line: rgba(169, 162, 240, 0.18);
+  --ds-ink: #f2efe9;
+  --ds-ink-muted: #9a96c2;
+  --ds-lavender: #a9a2f0;
+  --ds-lavender-brand: #7f77dd;
+  --ds-amber: #e5a93c;
+  --ds-amber-hover: #f0ba55;
+  --ds-on-amber: #15131d;
+  --ds-rebel: #e0675c;
+
+  /* As variáveis que o Tailwind já consome, reapontadas. */
+  --background: var(--ds-ground);
+  --foreground: var(--ds-ink);
+  --card: var(--ds-surface-100);
+  --card-foreground: var(--ds-ink);
+  --popover: var(--ds-surface-200);
+  --popover-foreground: var(--ds-ink);
+  --muted: var(--ds-surface-200);
+  --muted-foreground: var(--ds-ink-muted);
+  --accent: var(--ds-surface-200);
+  --accent-foreground: var(--ds-ink);
+  --border: var(--ds-line);
+  --input: var(--ds-line);
+  --ring: var(--ds-lavender);
+  --destructive: var(--ds-rebel);
+
+  /* Âmbar = "está ativo em você". É a única cor de ação. */
+  --gold: var(--ds-amber);
+  --gold-soft: var(--ds-amber-hover);
+  --gold-deep: #c98a1e;
+  --primary: var(--ds-amber);
+  --primary-foreground: var(--ds-on-amber);
+  --shadow-gold: 0 18px 50px -12px color-mix(in oklab, var(--ds-amber) 45%, transparent);
+  --gradient-gold: linear-gradient(120deg, #c98a1e, #f0ba55 50%, #e5a93c);
+
+  /* --- tipografia ---
+     A escala do app é de telefone, lida a 30 cm: corpo 15/23,
+     rótulo 11.  Numa página de vendas, lida também em monitor e
+     em rolagem rápida, esse mesmo 15 é o que o usuário chamou de
+     "letras pequenas demais".  Mantive as RELAÇÕES da escala do
+     app e subi o piso: corpo 17, rótulo 12, metadado 14.
+     Nada na página desce abaixo de 12px. */
+  --ds-eyebrow: 12px;
+  --ds-callout: 14px;
+  --ds-body: 17px;
+  --ds-headline: 21px;
+  --ds-title: clamp(28px, 4vw, 40px);
+  --ds-display: clamp(34px, 5.5vw, 56px);
+
+  font-size: var(--ds-body);
+  line-height: 1.62;
+}
+
+/* O céu com o brilho de lavanda no topo, como no app. */
+[data-tema="bussola"] {
+  background-color: var(--ds-ground);
+  background-image: radial-gradient(
+    ellipse 90% 52% at 50% -8%,
+    color-mix(in oklab, var(--ds-lavender-brand) 30%, transparent),
+    transparent 68%
+  );
+  background-attachment: fixed;
+}
+
+/* --- o piso de legibilidade ---
+   A página tinha 23 ocorrências de text-xs, 18 de text-[11px] e 7
+   de text-[10px].  Em vez de caçar classe por classe em dezesseis
+   arquivos (e deixar passar as próximas), o piso é aplicado aqui.
+   Quem quiser um tamanho menor de propósito usa .ds-exato, que
+   escapa da regra. */
+[data-tema="bussola"] .text-\[9px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[9\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[10px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[10\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[11px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[12\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-xs:not(.ds-exato) {
+  font-size: var(--ds-eyebrow);
+  line-height: 1.35;
+}
+
+[data-tema="bussola"] .text-\[13px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[13\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-sm:not(.ds-exato) {
+  font-size: var(--ds-callout);
+  line-height: 1.5;
+}
+
+[data-tema="bussola"] .text-\[14px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[14\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[15px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[15\.5px\]:not(.ds-exato),
+[data-tema="bussola"] .text-\[0\.95rem\]:not(.ds-exato),
+[data-tema="bussola"] .text-base:not(.ds-exato) {
+  font-size: var(--ds-body);
+  line-height: 1.62;
+}
+
+[data-tema="bussola"] .text-\[0\.7rem\]:not(.ds-exato) {
+  font-size: var(--ds-eyebrow);
+}
+
+/* --- vidro sobre o céu ---
+   "Nunca caixas opacas empilhadas": cartão é vidro translúcido,
+   com o fio de luz no topo (glass-edge) que é o que o olho lê
+   como quina.  glass-strong só no hover. */
+[data-tema="bussola"] .ds-vidro {
+  position: relative;
+  background: var(--ds-glass);
+  border: 1px solid var(--ds-glass-border);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  transition: background var(--ds-dur, 280ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-tema="bussola"] .ds-vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--ds-glass-edge), transparent);
+  pointer-events: none;
+}
+
+[data-tema="bussola"] a.ds-vidro:hover,
+[data-tema="bussola"] button.ds-vidro:hover {
+  background: var(--ds-glass-strong);
+}
+
+/* Toque: tudo que é clicável encolhe. */
+[data-tema="bussola"] a:active,
+[data-tema="bussola"] button:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="bussola"] a:active,
+  [data-tema="bussola"] button:active {
+    transform: none;
+  }
+}
+
+/* A serifa é a voz da leitura, e nunca vai em botão. */
+[data-tema="bussola"] button,
+[data-tema="bussola"] a[role="button"] {
+  font-family: var(--font-body);
+}

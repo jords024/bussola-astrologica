@@ -17,7 +17,10 @@ describe("Bussola Redesign Components", () => {
       render(<HeroBussolaV2 onCheckout={onCheckout} />);
 
       expect(
-        screen.getByRole("heading", { level: 1, name: /Destrave o mesmo conhecimento astrológico/i })
+        screen.getByRole("heading", {
+          level: 1,
+          name: /Reis, Imperadores e Bilionários/i,
+        })
       ).toBeInTheDocument();
       expect(screen.getByAltText(/Bússola Astrológica/i)).toBeInTheDocument();
 
@@ -28,7 +31,7 @@ describe("Bussola Redesign Components", () => {
 
       expect(screen.getByText(/Acesso imediato/i)).toBeInTheDocument();
       expect(screen.getByText(/7 dias de garantia/i)).toBeInTheDocument();
-      expect(screen.getByText(/R\$67/i)).toBeInTheDocument();
+      expect(screen.getByText(/R\$47/i)).toBeInTheDocument();
     });
   });
 
@@ -55,8 +58,8 @@ describe("Bussola Redesign Components", () => {
       ).toBeInTheDocument();
       expect(screen.getByText(/O problema do horóscopo genérico/i)).toBeInTheDocument();
       expect(screen.getByText(/A complicação desnecessária/i)).toBeInTheDocument();
-      expect(screen.getByText(/A falta de um método prático/i)).toBeInTheDocument();
-      expect(screen.getByText(/A verdade é que pode ser/i)).toBeInTheDocument();
+      expect(screen.getByText(/A falta de uma ferramenta prática/i)).toBeInTheDocument();
+      expect(screen.getByText(/Agora você não precisa mais/i)).toBeInTheDocument();
     });
   });
 
@@ -89,13 +92,17 @@ describe("Bussola Redesign Components", () => {
     it("should render the practical steps", () => {
       render(<BlocoComoFunciona />);
       expect(
-        screen.getByRole("heading", { level: 2, name: /Como funciona na prática/i })
+        screen.getByRole("heading", { level: 2, name: /O app faz o resto/i })
       ).toBeInTheDocument();
-      expect(screen.getByText(/Acesse o guia/i)).toBeInTheDocument();
-      expect(screen.getByText(/Abra seu mapa com trânsitos/i)).toBeInTheDocument();
-      expect(screen.getByText(/Identifique a área ativada/i)).toBeInTheDocument();
-      expect(screen.getByText(/Interprete a visão/i)).toBeInTheDocument();
-      expect(screen.getByText(/Aplique na vida real/i)).toBeInTheDocument();
+      // Três passos, e o que o teste protege é a divisão do esforço:
+      // a pessoa aparece duas vezes, o app uma, e é ele quem trabalha
+      // todo dia. Se alguém voltar a escrever "acesse o guia", cai aqui.
+      expect(screen.getByText(/Você diz onde e quando nasceu/i)).toBeInTheDocument();
+      expect(screen.getByText(/O app cruza o céu de hoje com o seu mapa/i)).toBeInTheDocument();
+      expect(screen.getByText(/Você lê e decide/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/^você$/i).length).toBeGreaterThanOrEqual(2);
+      expect(screen.getByText(/^o app$/i)).toBeInTheDocument();
+      expect(screen.getByText(/aula para assistir/i)).toBeInTheDocument();
     });
   });
 
@@ -125,7 +132,7 @@ describe("Bussola Redesign Components", () => {
       expect(screen.getByText(/Isso é pra você que\.\.\./i)).toBeInTheDocument();
       expect(screen.getByText(/Isso não é pra você que\.\.\./i)).toBeInTheDocument();
       expect(
-        screen.getByText(/Quer entender os próprios ciclos e parar de viver no automático\./i)
+        screen.getByText(/parar de decidir no escuro e saber os dias exatos/i)
       ).toBeInTheDocument();
     });
   });

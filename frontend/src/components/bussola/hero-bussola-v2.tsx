@@ -3,6 +3,8 @@ import { ArrowRight, ShieldCheck, Zap, Tag } from "lucide-react";
 import heroAsset from "../../assets/bussola-hero.png.asset.json";
 import heroMobileAsset from "../../assets/bussola-hero-mobile.png.asset.json";
 import logoAsset from "../../assets/bussola-logo.png.asset.json";
+import { PlayerVsl } from "./bloco-vsl";
+import ProvaAoVivo from "./prova-ao-vivo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -11,9 +13,9 @@ type Props = {
   preco?: string;
 };
 
-export default function HeroBussolaV2({ onCheckout, preco = "R$67" }: Props) {
+export default function HeroBussolaV2({ onCheckout, preco = "R$47" }: Props) {
   return (
-    <header className="relative isolate flex min-h-[100svh] w-full items-end justify-center overflow-hidden bg-[oklch(0.09_0.03_265)] md:items-center">
+    <header className="relative isolate flex w-full items-end justify-center overflow-hidden bg-[oklch(0.09_0.03_265)] md:items-center">
       {/* Fundo cósmico: claro em cima (a roda aparece inteira), escurece
           progressivamente pra baixo, onde o texto fica */}
       <picture className="pointer-events-none absolute inset-0 h-full w-full">
@@ -45,16 +47,48 @@ export default function HeroBussolaV2({ onCheckout, preco = "R$67" }: Props) {
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
         >
           <h1 className="mt-8 font-display text-[1.7rem] font-semibold leading-[1.2] tracking-tight text-foreground sm:text-4xl md:mt-10 md:text-[2.6rem]">
-            Destrave o mesmo conhecimento astrológico que{" "}
-            <span className="text-gold-gradient">Reis e Rainhas usavam</span> para saber quando
-            seu dinheiro vai fluir, quando os relacionamentos ficam perfeitos e quando sua
-            carreira pode destravar...
+            Use a seu favor a mesma inteligência astrológica que{" "}
+            <span className="text-gold-gradient">Reis, Imperadores e Bilionários</span> sempre
+            usaram para fazer o dinheiro fluir, acertar nas decisões e blindar seus
+            relacionamentos.
           </h1>
 
-          <p className="mx-auto mt-6 max-w-lg text-[0.95rem] leading-relaxed text-muted-foreground sm:text-lg">
-            Seu mapa mostra quais portas estão abertas pra você agora, e você só precisa
-            aprender a ler, sem precisar se tornar especialista em astrologia.
+          {/* Subheadline indutora de play: tira as duas objeções ("é
+              horóscopo?", "vou ter que estudar?") e manda a pessoa para
+              o vídeo, que é o próximo elemento na tela. */}
+          <p className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground sm:text-lg">
+            Sem horóscopo genérico e sem precisar estudar nada: assista ao vídeo curto abaixo e
+            veja como o aplicativo da{" "}
+            <span className="font-semibold text-foreground">Bússola Astrológica</span> lê o seu
+            Mapa Natal em tempo real e guia cada passo do seu dia para as melhores decisões.
           </p>
+        </motion.div>
+
+        {/* O vídeo logo abaixo da headline, antes do botão: é ele que faz
+            o trabalho de convencer, então não pode depender de a pessoa
+            rolar a página.
+
+            E fica FORA do motion.div de propósito. O framer-motion deixa
+            um `transform` no elemento que anima, e um ancestral com
+            transform vira bloco de contenção para `position: fixed` — o
+            mini player flutuante do smart play ficaria preso dentro do
+            gancho em vez de ir para o canto da tela. Por isso o bloco
+            animado fecha aqui e reabre depois do vídeo. */}
+        <div className="mx-auto mt-8 w-full max-w-xl">
+          <PlayerVsl />
+        </div>
+
+        {/* Prova social logo abaixo do vídeo. Sem `endpoint` ela mostra
+            os números verificáveis do Crassus; com um endpoint que
+            devolva { assistindo: N }, vira o contador ao vivo de
+            verdade. Ver o comentário do componente. */}
+        <ProvaAoVivo />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+        >
 
           <div className="mx-auto mt-8 max-w-sm md:mt-10">
             <button

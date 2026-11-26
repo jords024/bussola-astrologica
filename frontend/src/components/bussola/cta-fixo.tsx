@@ -73,7 +73,7 @@ export default function CtaFixo({ onCheckout }: Props) {
           >
             <span>Quero abrir minhas portas</span>
             <span className="ml-1 rounded-full bg-background/15 px-2 py-0.5 text-[11px] font-bold normal-case tracking-normal sm:ml-2">
-              R$67
+              R$47
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
           </button>

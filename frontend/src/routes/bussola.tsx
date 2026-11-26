@@ -6,15 +6,17 @@ import heroMobileAsset from "../assets/bussola-hero-mobile.png.asset.json";
 import retratoAsset from "../assets/crassus-retrato.webp";
 
 import HeroBussolaV2 from "../components/bussola/hero-bussola-v2";
+import BlocoRadar6Areas from "../components/bussola/bloco-radar-6-areas";
 import BlocoVoceJaSePegouPensando from "../components/bussola/bloco-voce-ja-se-pegou-pensando";
 import BlocoCulpaNaoESua from "../components/bussola/bloco-culpa-nao-e-sua";
 import BlocoOQueSaoTransitos from "../components/bussola/bloco-o-que-sao-transitos";
 import BlocoMecanismo12Portas from "../components/bussola/bloco-mecanismo-12-portas";
 import BlocoComoFunciona from "../components/bussola/bloco-como-funciona";
+import BlocoAppPorDentro from "../components/bussola/bloco-app-por-dentro";
+import BlocoPerguntas from "../components/bussola/bloco-perguntas";
 import BlocoPortasInterativas from "../components/bussola/bloco-portas-interativas";
 import BlocoParaQuemE from "../components/bussola/bloco-para-quem-e";
 import BlocoHistoriaCrassus from "../components/bussola/bloco-historia-crassus";
-import BlocoOfertaHeadline from "../components/bussola/bloco-oferta-headline";
 import BlocoOfertaConteudo from "../components/bussola/bloco-oferta-conteudo";
 import BlocoOfertaFinal from "../components/bussola/bloco-oferta-final";
 import BlocoFAQ from "../components/bussola/bloco-faq";
@@ -133,9 +135,20 @@ function BussolaPage() {
     };
   }, []);
 
+  /**
+   * O botão do gancho leva direto ao cartão de preço — o último botão
+   * da página, que é o que abre o checkout.
+   *
+   * Antes ele parava em `#oferta`, o topo do bloco da oferta, e a
+   * pessoa ainda tinha de rolar o cartão do aplicativo inteiro para
+   * achar o valor. Quem clica em "quero" já decidiu: merece cair em
+   * cima do preço e do botão de comprar.
+   *
+   * `#oferta` fica como reserva, caso o cartão de preço saia da página.
+   */
   const handleScrollToOferta = () => {
-    fbqTrackCustom("ClicouHeroCta", { destino: "oferta" });
-    const el = document.getElementById("oferta");
+    fbqTrackCustom("ClicouHeroCta", { destino: "preco" });
+    const el = document.getElementById("preco") ?? document.getElementById("oferta");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -153,21 +166,50 @@ function BussolaPage() {
   };
 
   return (
-    <main className="relative w-full select-none bg-background font-body text-foreground selection:bg-gold selection:text-background">
+    <main
+      data-tema="bussola"
+      className="relative w-full select-none bg-background font-body text-foreground selection:bg-gold selection:text-background"
+    >
+      {/* ORDEM DA PÁGINA
+          1. O PRODUTO ABRE. Medido em 26/11, o app aparecia a 8.908px,
+             56% da rolagem, depois de sete blocos explicando
+             astrologia. A referência que o cliente trouxe
+             (bibliaraizes.com.br/black-infinita) mostra o produto a 9%.
+             Quem vende curso convence antes de revelar; quem vende
+             ferramenta mostra a ferramenta e deixa o desejo de uso
+             fazer o trabalho.
+          2. O PREÇO FECHA. Ele é o último antes do FAQ: a pessoa
+             percorre o produto, o mecanismo e quem assina, e só então
+             vê quanto custa.
+          3. O par das 12 portas anda junto — primeiro o bloco que
+             explica o mecanismo, logo depois o interativo em que ela
+             abre as portas. Explicação e brincadeira coladas; separá-las
+             fazia o interativo aparecer sem contexto. */}
       <HeroBussolaV2 onCheckout={handleScrollToOferta} />
+      <BlocoRadar6Areas onCtaClick={handleScrollToOferta} />
+      <BlocoAppPorDentro />
+      <BlocoPerguntas />
+      <BlocoComoFunciona />
+
       <BlocoVoceJaSePegouPensando />
       <BlocoCulpaNaoESua />
       <BlocoOQueSaoTransitos />
       <BlocoMecanismo12Portas />
-      <BlocoComoFunciona />
       <BlocoPortasInterativas />
       <BlocoParaQuemE />
+      <BlocoHistoriaCrassus />
+
       <div id="oferta">
-        <BlocoOfertaHeadline />
+        {/* O BlocoOfertaHeadline saiu daqui ("Você não precisa decorar o
+            céu... é isso que a Bússola Astrológica vai te ensinar"): era
+            promessa de curso, e a página agora vende um app. Continua na
+            /oferta-relampago. Ele também carregava um id="oferta"
+            próprio, duplicado com o deste div — quem rola para a oferta
+            agora tem um alvo só. */}
         <BlocoOfertaConteudo />
         <BlocoOfertaFinal onCheckout={() => handleDirectCheckout("oferta_final")} />
       </div>
-      <BlocoHistoriaCrassus />
+
       <BlocoFAQ />
       <RodapeBussola />
 

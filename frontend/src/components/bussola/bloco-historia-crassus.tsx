@@ -169,8 +169,8 @@ export default function BlocoHistoriaCrassus() {
           </div>
         </div>
 
-        {/* A culpa */}
-        <div className="mt-12 md:mt-16">
+        {/* A culpa + A criação do App */}
+        <div className="mt-12 space-y-6 md:mt-16">
           <p
             data-reveal
             className="mx-auto max-w-3xl text-[15.5px] leading-[1.85] text-muted-foreground md:text-base"
@@ -178,6 +178,12 @@ export default function BlocoHistoriaCrassus() {
             Eu tinha todas as condições do mundo pra dar certo. Mas parecia que eu tava empurrando
             uma parede há dez anos. Foi aí que eu parei de fugir e fui entender o que a astrologia
             tinha pra me dizer sobre o momento que eu tava vivendo.
+          </p>
+          <p
+            data-reveal
+            className="mx-auto max-w-3xl text-[15.5px] leading-[1.85] text-foreground/90 md:text-base"
+          >
+            De lá para cá, foram mais de <strong className="font-semibold text-gold">10 anos de profissão e mais de 5.000 mapas individuais lidos</strong> na prática. E depois de atender empresários, líderes e milhares de pessoas buscando destravar o dinheiro, a carreira e os relacionamentos, eu percebi uma coisa: você não precisa fazer um curso de astrologia para parar de bater na parede. Você só precisa de uma Bússola no bolso que leia o seu céu todos os dias e te diga qual porta está aberta hoje. Foi por isso que eu coloquei toda a inteligência das minhas consultas de R$600 dentro deste aplicativo.
           </p>
         </div>
       </div>

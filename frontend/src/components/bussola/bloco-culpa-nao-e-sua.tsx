@@ -20,8 +20,8 @@ const PROBLEMAS = [
     body: "A maioria dos conteúdos de astrologia parecem impossíveis de entender. Símbolos, termos técnicos, excesso de misticismo e interpretações que não mostram como aplicar aquilo na vida real.",
   },
   {
-    title: "A falta de um método prático",
-    body: "Quase ninguém ensina astrologia como uma ferramenta prática de previsões para o dia a dia. Você aprende sobre signos… mas não aprende a interpretar os movimentos acontecendo na SUA vida.",
+    title: "A falta de uma ferramenta prática",
+    body: "Até hoje você só tinha duas opções: ou lia horóscopo raso de rede social, ou precisava estudar anos de astrologia para entender o que estava acontecendo na SUA vida financeira, amorosa e profissional.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function BlocoCulpaNaoESua() {
             A culpa <span className="text-gold">não é sua.</span>
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            A astrologia foi transformada em algo genérico, complexo e distante da vida real.
+            Esconderam de você a parte mais valiosa da astrologia: o timing prático de decisão.
           </p>
         </motion.div>
 
@@ -71,11 +71,11 @@ export default function BlocoCulpaNaoESua() {
           }}
         >
           <h3 className="font-display text-[1.6rem] leading-[1.2] text-foreground sm:text-3xl">
-            A verdade é que pode ser <span className="text-gold">simples.</span>
+            Agora você não precisa mais <span className="text-gold">decidir no escuro.</span>
           </h3>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Com o método certo, você lê os trânsitos no seu mapa sem enrolação, mesmo sem saber
-            astrologia.
+            A Bússola Astrológica cruza o céu do dia com o seu mapa natal automaticamente e entrega a
+            direção pronta na tela do seu celular, sem você precisar estudar nada.
           </p>
         </motion.div>
       </div>

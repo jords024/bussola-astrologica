@@ -11,18 +11,18 @@ const fadeUp = (i = 0) => ({
 });
 
 const PARA_VOCE = [
-  "Quer entender os próprios ciclos e parar de viver no automático.",
-  "Já percebeu que horóscopo de signo é genérico demais para falar da sua vida real.",
-  "Quer aprender a fazer previsões personalizadas no seu próprio mapa astral.",
-  "Quer entender os melhores momentos para agir, começar algo, se expor, se recolher ou focar energia em determinada área da vida.",
-  "Busca uma forma simples, prática e aplicável de usar astrologia no dia a dia.",
-  "Quer entender por que existem fases em que tudo flui... e outras em que parece que nada anda.",
+  "Quer parar de decidir no escuro e saber os dias exatos em que o dinheiro, os negócios e os relacionamentos fluem a seu favor.",
+  "Já cansou de horóscopo genérico de rede social que fala a mesma coisa para milhões de pessoas.",
+  "Sente que trabalha muito e se esforça, mas às vezes parece estar dando murro em ponta de faca na semana errada.",
+  "Quer abrir o celular pela manhã e ter uma resposta pronta, direta e com data de início e fim, sem precisar estudar astrologia.",
+  "Deseja proteger o seu dinheiro de acordos feitos na hora errada e proteger seus relacionamentos de conversas tidas em dias de curto-circuito.",
+  "Quer finalmente dormir em paz entendendo por que certas semanas pesam mais e exatamente em que dia essa pressão vai acabar.",
 ];
 
 const NAO_E_PRA_VOCE = [
-  "Quer só consumir previsões prontas sem aprender a interpretar o próprio mapa.",
-  "Procura astrologia cheia de misticismo, termos complexos e decoreba.",
-  "Não tem interesse em aplicar o conhecimento na vida real.",
+  "Quer fazer um curso teórico longo cheio de apostilas, cálculos e termos técnicos para decorar.",
+  "Procura misticismo vago ou acredita que o dinheiro vai cair do céu sem precisar agir quando a sua porta estiver aberta.",
+  "Prefere continuar tomando decisões importantes de dinheiro, carreira e amor na base da tentativa e erro.",
 ];
 
 export default function BlocoParaQuemE() {

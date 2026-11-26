@@ -232,10 +232,10 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, isLoading = f
         {/* Resumo da Oferta */}
         <div className="mt-5 rounded-2xl border border-gold/20 bg-background/50 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-            <span className="font-medium text-foreground/90">Bússola Astrológica + 4 Bônus</span>
+            <span className="font-medium text-foreground/90">Bússola Astrológica · o aplicativo</span>
             <div className="text-right">
               <span className="text-xs text-muted-foreground line-through mr-1.5">R$405</span>
-              <span className="font-bold text-gold">R$67 à vista</span>
+              <span className="font-bold text-gold">R$47 à vista</span>
             </div>
           </div>
         </div>
